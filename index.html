@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Motivation GO'UP - Achat Ticket</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gradient-nuit">
+
+<!-- Bouton Accès admin -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 1030;">
+  <a href="admin-login.html" class="btn btn-outline-light btn-sm">
+    <i class="fas fa-lock me-1"></i> Accès admin
+  </a>
+</div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+      <!-- Carte Principale -->
+      <div class="card ticket-card shadow-3d border-0 rounded-4 overflow-hidden">
+        <!-- Header avec gradient -->
+        <div class="card-header-gradient text-center py-4 position-relative">
+          <div class="floating-icons">
+            <i class="fas fa-star floating-icon text-white fs-3"></i>
+            <i class="fas fa-bolt floating-icon text-white fs-3"></i>
+            <i class="fas fa-mug-hot floating-icon text-white fs-3"></i>
+          </div>
+          
+          <!-- Logo avec effet shine -->
+          <div class="logo-container mb-3 position-relative">
+            <div class="logo-shine"></div>
+            <img src="assets/images/logo.png" alt="GO'UP Logo" class="logo-img">
+          </div>
+
+          <h1 class="display-6 fw-bold text-white mb-2">Café Motivation <span class="text-goup-orange">GO'UP</span></h1>
+          <p class="text-light mb-0 opacity-75">Réservez votre place pour l'événement inspirant</p>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+          <!-- Compte à rebours stylisé -->
+          <div class="countdown-container text-center mb-4">
+            <p class="text-uppercase small fw-semibold text-goup-orange mb-2">
+              <i class="fas fa-clock me-2"></i>Début dans
+            </p>
+            <div id="countdown" class="countdown-display d-flex justify-content-center gap-2 gap-md-3 text-white">
+              <!-- Rempli dynamiquement par JS -->
+            </div>
+          </div>
+
+          <!-- Formulaire amélioré -->
+          <div class="form-container">
+            <div class="mb-4">
+              <label for="nom" class="form-label fw-semibold text-goup-dark">
+                <i class="fas fa-user me-2"></i>Nom complet
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0">
+                  <i class="fas fa-user text-goup-orange"></i>
+                </span>
+                <input type="text" id="nom" class="form-control form-control-lg border-start-0 ps-0" 
+                       placeholder="Votre nom complet">
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="telephone" class="form-label fw-semibold text-goup-dark">
+                <i class="fas fa-phone me-2"></i>Téléphone
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0">
+                  <i class="fas fa-phone text-goup-orange"></i>
+                </span>
+                <input type="tel" id="telephone" class="form-control form-control-lg border-start-0 ps-0" 
+                       placeholder="Votre numéro de téléphone">
+              </div>
+            </div>
+
+            <!-- Nombre de tickets -->
+            <div class="mb-4">
+              <label for="quantite" class="form-label fw-semibold text-goup-dark">
+                <i class="fas fa-hashtag me-2"></i>Nombre de tickets
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0">
+                  <i class="fas fa-ticket-alt text-goup-orange"></i>
+                </span>
+                <input type="number" id="quantite" class="form-control form-control-lg border-start-0 ps-0"
+                       value="1" min="1" max="10">
+              </div>
+            </div>
+
+            <!-- Sélecteur de ticket avec carte d'aperçu -->
+            <div class="mb-4">
+              <label for="type_ticket" class="form-label fw-semibold text-goup-dark">
+                <i class="fas fa-ticket-alt me-2"></i>Type de ticket
+              </label>
+              <select id="type_ticket" class="form-select form-select-lg rounded-3">
+                <option value="DOSE">Dose – 3 000 F CFA</option>
+                <option value="VIP">VIP – 5 000 F CFA</option>
+                <option value="VVIP">VVIP – 10 000 F CFA</option>
+                <option value="SOFT_SKILLS">Formation Soft Skills – 10 000 F CFA (13 fév. + Café 14 fév.)</option>
+              </select>
+              
+              <!-- Aperçu du ticket sélectionné -->
+              <div class="ticket-preview mt-3 p-3 rounded-3 bg-light border" id="ticketPreview">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="fw-bold mb-1 text-goup-dark" id="ticketName">Dose</h6>
+                    <p class="mb-0 text-muted small" id="ticketDesc">Accès standard à l'événement</p>
+                  </div>
+                  <span class="badge bg-goup-orange px-3 py-2" id="ticketPrice">3 000 F CFA</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Montant à payer -->
+            <div class="alert alert-warning rounded-3 mb-3 text-center" role="alert">
+              <p class="mb-1 text-muted small">Montant à payer</p>
+              <h4 class="fw-bold text-dark mb-0" id="montantAPayer">3 000 F CFA</h4>
+            </div>
+
+            <!-- Bouton de paiement amélioré -->
+            <button class="btn btn-goup w-100 rounded-3 fw-bold py-3 mt-2 btn-pulse" id="payer">
+              <i class="fas fa-bolt me-2"></i>
+              <span class="btn-text">Payer avec Wave</span>
+              <i class="fas fa-arrow-right ms-2"></i>
+            </button>
+            
+            <!-- Garantie de sécurité -->
+            <div class="text-center mt-4">
+              <p class="text-muted small">
+                <i class="fas fa-shield-alt me-2 text-success"></i>
+                Paiement sécurisé • Aucun frais caché • Support 24/7
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Footer avec info supplémentaire -->
+        <div class="card-footer bg-light text-center py-3 border-top">
+          <div class="row">
+            <div class="col-4">
+              <div class="feature-item">
+                <i class="fas fa-calendar-check text-goup-orange h5 mb-2"></i>
+                <p class="small mb-0 text-goup-dark">14 Février 2026</p>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="feature-item">
+                <i class="fas fa-map-marker-alt text-goup-orange h5 mb-2"></i>
+                <p class="small mb-0 text-goup-dark">17h00</p>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="feature-item">
+                <i class="fas fa-users text-goup-orange h5 mb-2"></i>
+                <p class="small mb-0 text-goup-dark">Places limitées</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<!-- Fonctions "API" localStorage -->
+<script src="js/tickets.js"></script>
+<!-- Logique de la page d’achat -->
+<script src="js/app.js"></script>
+<script>
+  // Countdown amélioré
+  const countdownDate = new Date("Feb 14, 2026 17:00:00").getTime();
+  const countdownEl = document.getElementById("countdown");
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = countdownDate - now;
+
+    if(distance < 0){
+      countdownEl.innerHTML = `
+        <div class="countdown-item bg-success text-white rounded-3 p-3">
+          <div class="h3 mb-0">Événement en cours</div>
+        </div>
+      `;
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+    countdownEl.innerHTML = `
+      <div class="countdown-item rounded-3 p-3">
+        <div class="h2 fw-bold text-goup-dark">${days}</div>
+        <div class="small text-muted">Jours</div>
+      </div>
+      <div class="countdown-item rounded-3 p-3">
+        <div class="h2 fw-bold text-goup-dark">${hours}</div>
+        <div class="small text-muted">Heures</div>
+      </div>
+      <div class="countdown-item rounded-3 p-3">
+        <div class="h2 fw-bold text-goup-dark">${minutes}</div>
+        <div class="small text-muted">Minutes</div>
+      </div>
+      <div class="countdown-item rounded-3 p-3">
+        <div class="h2 fw-bold text-goup-dark">${seconds}</div>
+        <div class="small text-muted">Secondes</div>
+      </div>
+    `;
+  }
+
+  // Mise à jour du preview du ticket
+  const ticketSelect = document.getElementById('type_ticket');
+  const quantiteInput = document.getElementById('quantite');
+  const ticketPreview = {
+    'DOSE': { name: 'Dose', desc: 'Accès standard à l\'événement', price: '3 000 F CFA' },
+    'VIP': { name: 'VIP', desc: 'Accès VIP', price: '5 000 F CFA' },
+    'VVIP': { name: 'VVIP', desc: 'Accès VVIP + Rencontre speakers', price: '10 000 F CFA' },
+    'SOFT_SKILLS': { name: 'Formation Soft Skills', desc: 'Formation 13 fév. + Café Motivation 14 fév. 2026', price: '10 000 F CFA' }
+  };
+
+  function updateTicketPreview() {
+    const selected = ticketSelect.value;
+    const ticket = ticketPreview[selected];
+    const quantite = parseInt(quantiteInput.value, 10) || 1;
+
+    document.getElementById('ticketName').textContent = ticket.name;
+    document.getElementById('ticketDesc').textContent = ticket.desc;
+
+    // Prix unitaire
+    document.getElementById('ticketPrice').textContent = ticket.price;
+
+    // Affichage du total estimé sous le prix (pour Wave)
+    let totalText = "";
+    if (quantite > 1) {
+      const prixMap = { DOSE: 3000, VIP: 5000, VVIP: 10000, SOFT_SKILLS: 10000 };
+      const prixUnitaire = prixMap[selected] || 3000;
+      const total = prixUnitaire * quantite;
+      totalText = ` (Total: ${total.toLocaleString('fr-FR')} F CFA pour ${quantite} tickets)`;
+    }
+
+    // Ajouter le total dans la description
+    document.getElementById('ticketDesc').textContent = ticket.desc + totalText;
+  }
+
+  // Initialisation
+  updateCountdown();
+  updateTicketPreview();
+  setInterval(updateCountdown, 1000);
+  
+  ticketSelect.addEventListener('change', updateTicketPreview);
+  quantiteInput.addEventListener('input', updateTicketPreview);
+  
+  // Effet sur le bouton de paiement
+  const payerBtn = document.getElementById('payer');
+  payerBtn.addEventListener('mouseenter', function() {
+    this.querySelector('.btn-text').textContent = 'Payer maintenant !';
+  });
+  payerBtn.addEventListener('mouseleave', function() {
+    this.querySelector('.btn-text').textContent = 'Payer avec Wave';
+  });
+</script>
+</body>
+</html>
